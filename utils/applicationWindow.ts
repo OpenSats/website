@@ -9,7 +9,3 @@ export function isVercelPreview(): boolean {
     process.env.VERCEL_ENV === 'preview'
   )
 }
-
-export function showGrantApplicationForm(): boolean {
-  return areApplicationsOpen() || isVercelPreview()
-}

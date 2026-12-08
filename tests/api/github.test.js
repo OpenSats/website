@@ -99,6 +99,33 @@ describe('/api/github', () => {
     expect(sendApplicationEmails).toHaveBeenCalledWith(validApplication)
   })
 
+  it.each([{}, { LTS: true }])(
+    'requires a configured invite during the closed window for %j',
+    async (track) => {
+      jest.setSystemTime(new Date('2026-06-15T12:00:00Z'))
+      const invite = 'a'.repeat(64)
+      const env = { ...process.env, LATE_APPLICATION_TOKENS: invite }
+      jest.replaceProperty(process, 'env', env)
+      const body = { ...validApplication, ...track }
+      const cookies = { late_application_invite: invite }
+
+      const publicResponse = responseMock()
+      await handler({ method: 'POST', body, cookies: {} }, publicResponse)
+      expect(publicResponse.statusCode).toBe(403)
+
+      const invitedResponse = responseMock()
+      await handler({ method: 'POST', body, cookies }, invitedResponse)
+      expect(invitedResponse.statusCode).toBe(200)
+      expect(assertTurnstile).toHaveBeenCalledTimes(1)
+
+      delete env.LATE_APPLICATION_TOKENS
+      const revokedResponse = responseMock()
+      await handler({ method: 'POST', body, cookies }, revokedResponse)
+      expect(revokedResponse.statusCode).toBe(403)
+      expect(createIssue).toHaveBeenCalledTimes(1)
+    }
+  )
+
   it.each([{}, { LTS: true }, { RED: true }])(
     'includes work countries in the review issue and email payload for %j',
     async (track) => {

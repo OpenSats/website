@@ -118,7 +118,11 @@ const STEPS: StepConfig[] = [
   },
 ]
 
-export default function LTSApplicationForm() {
+export default function LTSApplicationForm({
+  allowSubmit,
+}: {
+  allowSubmit: boolean
+}) {
   return (
     <MultiStepApplicationForm
       steps={STEPS}
@@ -129,6 +133,7 @@ export default function LTSApplicationForm() {
         LTS: true,
       }}
       submitLabel="Submit LTS Application"
+      allowSubmit={allowSubmit}
     />
   )
 }

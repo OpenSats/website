@@ -3,14 +3,17 @@ import PageSection from '@/components/PageSection'
 import CustomLink from '@/components/Link'
 import { PageSEO } from '@/components/SEO'
 import ClosedNotice from '@/components/ClosedNotice'
-import { showGrantApplicationForm } from '@/utils/applicationWindow'
+import { getApplicationPageProps } from '@/utils/lateApplication'
+import type { ApplicationPageProps } from '@/utils/lateApplication'
 
 const LTSApplicationForm = dynamic(
   () => import('@/components/LTSApplicationForm'),
   { ssr: false }
 )
 
-export default function Apply() {
+export const getServerSideProps = getApplicationPageProps
+
+export default function Apply({ allowSubmit, showForm }: ApplicationPageProps) {
   return (
     <>
       <PageSEO
@@ -75,8 +78,8 @@ export default function Apply() {
           </CustomLink>{' '}
           instead.
         </p>
-        <ClosedNotice />
-        {showGrantApplicationForm() && <LTSApplicationForm />}
+        <ClosedNotice applicationsOpen={allowSubmit} />
+        {showForm && <LTSApplicationForm allowSubmit={allowSubmit} />}
       </PageSection>
     </>
   )
