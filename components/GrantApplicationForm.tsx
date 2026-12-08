@@ -1,5 +1,4 @@
 import SanctionsAcknowledgment from './grant-application/SanctionsAcknowledgment'
-import { areApplicationsOpen } from '@/utils/applicationWindow'
 import MultiStepApplicationForm, {
   StepConfig,
 } from './grant-application/MultiStepApplicationForm'
@@ -165,7 +164,11 @@ const STEPS: StepConfig[] = [
   },
 ]
 
-export default function GrantApplicationForm() {
+export default function GrantApplicationForm({
+  allowSubmit,
+}: {
+  allowSubmit: boolean
+}) {
   return (
     <MultiStepApplicationForm
       steps={STEPS}
@@ -173,7 +176,7 @@ export default function GrantApplicationForm() {
       hiddenFields={{ general_fund: true }}
       defaultValues={{ duration: '3 months' }}
       submitLabel="Submit Grant Application"
-      allowSubmit={areApplicationsOpen()}
+      allowSubmit={allowSubmit}
     />
   )
 }

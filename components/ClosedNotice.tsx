@@ -1,8 +1,8 @@
 import Link from './Link'
 import { areApplicationsOpen } from '@/utils/applicationWindow'
 
-const ClosedNotice = () => {
-  if (areApplicationsOpen()) return null
+const ClosedNotice = ({ applicationsOpen = areApplicationsOpen() }) => {
+  if (applicationsOpen) return null
 
   return (
     <div

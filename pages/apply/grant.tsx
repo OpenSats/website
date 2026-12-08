@@ -2,14 +2,17 @@ import dynamic from 'next/dynamic'
 import PageSection from '@/components/PageSection'
 import { PageSEO } from '@/components/SEO'
 import ClosedNotice from '@/components/ClosedNotice'
-import { showGrantApplicationForm } from '@/utils/applicationWindow'
+import { getApplicationPageProps } from '@/utils/lateApplication'
+import type { ApplicationPageProps } from '@/utils/lateApplication'
 
 const GrantApplicationForm = dynamic(
   () => import('@/components/GrantApplicationForm'),
   { ssr: false }
 )
 
-export default function Apply() {
+export const getServerSideProps = getApplicationPageProps
+
+export default function Apply({ allowSubmit, showForm }: ApplicationPageProps) {
   return (
     <>
       <PageSEO
@@ -30,8 +33,8 @@ export default function Apply() {
           similar payment information that is required to receive grant payouts
           from OpenSats.
         </p>
-        <ClosedNotice />
-        {showGrantApplicationForm() && <GrantApplicationForm />}
+        <ClosedNotice applicationsOpen={allowSubmit} />
+        {showForm && <GrantApplicationForm allowSubmit={allowSubmit} />}
       </PageSection>
     </>
   )

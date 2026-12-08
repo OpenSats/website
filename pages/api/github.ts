@@ -1,7 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next/types'
 import { sendApplicationEmails } from '@/utils/application-emails'
 import { assertTurnstile, TURNSTILE_FAILURE_MESSAGE } from '@/utils/turnstile'
-import { areApplicationsOpen } from '@/utils/applicationWindow'
+import { canSubmitApplication, INVITE_COOKIE } from '@/utils/lateApplication'
 import { isHttpUrl, isVideoRequired } from '@/utils/grantRules'
 import { formatUsdDisplay } from '@/utils/usd'
 import {
@@ -22,7 +22,7 @@ export default async function handler(
   res: NextApiResponse
 ) {
   if (req.method === 'POST') {
-    if (!req.body.RED && !areApplicationsOpen()) {
+    if (!req.body.RED && !canSubmitApplication(req.cookies?.[INVITE_COOKIE])) {
       return res.status(403).json({
         message: 'Grant applications are currently closed.',
       })
