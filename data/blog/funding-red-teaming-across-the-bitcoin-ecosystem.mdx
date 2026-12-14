@@ -7,3 +7,160 @@ images: ['/static/images/blog/123-funding-red-teaming-across-the-bitcoin-ecosyst
 draft: false
 summary: 'OpenSats announces four grants supporting red teaming across the Bitcoin ecosystem.'
 ---
+
+Announcing OpenSats’ second wave of grants from the [Red Team Fund],
+supporting four initiatives researching and auditing the security of
+open-source Bitcoin software.
+
+Research and auditing work by our grantees is intended for auditing hardware
+wallets, conducting AI-assisted code review across Bitcoin projects, and fuzz
+testing of protocol implementations and cryptographic libraries.
+
+The four grants in this wave go to:
+
+- [Hardware Wallet Security Research](#hardware-wallet-security-research) by Amperstrand
+- [AI-Assisted Security Audits of Bitcoin Software](#ai-assisted-security-audits-of-bitcoin-software) by Stutxo
+- [Grammar-Based Fuzzing of Bitcoin Protocols](#grammar-based-fuzzing-of-bitcoin-protocols) by Nuhiat
+- [Differential Fuzzing of `libsecp256k1`](#differential-fuzzing-of-libsecp256k1) by Yudis
+
+These grants are made possible through donations to our [Red Team Fund]. To
+support the red teaming efforts by researchers on Bitcoin software, please
+consider making a [one-time or recurring donation].
+
+<DonateRecurringButtonV2
+  designation="red"
+  variant="red"
+  preTagline="Help us cover"
+  tagline="ongoing LLM costs"
+/>
+
+Let's take a look at the researchers receiving support and the work these
+grants will cover.
+
+---
+
+### **Hardware Wallet Security Research**
+
+[Amperstrand] has a background in digital forensics and infosec. He is one of
+the main contributors to the [TollGate] project, where he has conducted tests
+on the payment infrastructure while addressing security-related issues in the
+software. After [the COLDCARD incident], he was one of the early
+collaborators, together with other researchers, to investigate the
+vulnerability and assess the consequences.
+
+Thanks to the support from this grant, Amperstrand will resume his security
+research into COLDCARD and other hardware wallets. His work will be focusing
+on assessing any remaining risks still associated with the vulnerability,
+including implications for multisig wallet users.
+
+---
+
+### **AI-Assisted Security Audits of Bitcoin Software**
+
+[Stutxo] is a developer working on privacy solutions for Bitcoin. After the
+COLDCARD incident, he collaborated with other builders in the space to audit
+open-source Bitcoin software projects through LLM-assisted tools to uncover
+security vulnerabilities. Using his own resources, he took the initiative and
+scanned more than 20 open-source Bitcoin repositories, which included wallet
+implementations and libraries being used for key management and signing
+transactions.
+
+He has [received public acknowledgement] from [Blockstream] for his discovery
+and responsible disclosure of a vulnerability within [Elements], a platform
+that enables bitcoin sidechains powering the [Liquid Network].
+
+This grant provides a reimbursement for Stutxo’s LLM token costs incurred
+through his prior codebase audits, which ultimately helped him uncover
+vulnerabilities that were later disclosed directly to the project
+maintainers.
+
+---
+
+### **Grammar-Based Fuzzing of Bitcoin Protocols**
+
+[Nuhiat] is a developer with a focus on security research that leverages
+grammar-based [fuzzing], a testing method involving the structural rules of
+language or data formats. His research into [Miniscript] has uncovered
+[stack overflow] errors and [compiler crashes]. He has also contributed to
+[a patch for NBitcoin]’s Miniscript implementation where spending conditions
+that exceeded Bitcoin’s consensus limits were being erroneously accepted.
+
+With support from his grant, Nuhiat plans to extend [grammar-based fuzzing]
+research into the [Lightning] protocol, formats and standards in use by
+[Bitcoin Core], the [Cashu] protocol, and software related to bitcoin mining
+operations.
+
+---
+
+### **Differential Fuzzing of `libsecp256k1`**
+
+[Yudis] is a developer researching the security properties of cryptographic
+implementations. He developed [ecc-audit-engine], an open-source tool to test
+how the [elliptic curve] operates when the code is executed. He has made
+contributions to [`libsecp256k1`][libsecp256k1], a cryptographic library used
+by Bitcoin Core. His contributions also include [tests] that cover how
+invalid [Taproot] keypairs are handled in the [Silent Payments]
+(BIP-352) implementation.
+
+With support from his grant, Yudis will conduct [differential fuzzing] on the
+`libsecp256k1` library’s C and assembly implementations, comparing how they
+behave when processing unusual or incorrect inputs. His research will include
+examining edge cases within crypto operations, such as those used in Taproot
+and Silent Payments, and an investigation into potential timing leaks that
+might expose information on secret keys. Yudis also plans to do
+[regression testing] and create patches for any discrepancies discovered in
+`libsecp256k1` and Bitcoin Core.
+
+---
+
+Security research plays an important role in the development of open-source
+Bitcoin software. These developers, contributors, and researchers often pay
+high compute costs in their line of work, utilizing LLM tokens for their
+AI-assisted security reviews and audits.
+
+If you are an experienced developer and security researcher red teaming
+Bitcoin and related free and open-source software, we encourage you to
+[apply for funding].
+
+We’d like to thank the donors who make grants like these possible. To support
+ongoing critical security research across the Bitcoin ecosystem, please
+consider making a [donation to our Red Team Fund].
+
+<DonateRecurringButtonV2
+  designation="red"
+  variant="red"
+  preTagline="Help us cover"
+  tagline="ongoing LLM costs"
+/>
+
+[Red Team Fund]: /funds/red
+[one-time or recurring donation]: /funds/red
+[Amperstrand]: https://github.com/Amperstrand
+[TollGate]: https://github.com/OpenTollGate
+[the COLDCARD incident]: /blog/code-red-supporting-first-responders
+[Stutxo]: https://github.com/stutxo
+[received public acknowledgement]: https://blog.liquid.net/liquid-network-security-incident-assessment/
+[Blockstream]: https://blockstream.com/
+[Elements]: https://blockstream.com/elements
+[Liquid Network]: https://liquid.net/
+[Nuhiat]: https://github.com/Nuhiat-Arefin
+[fuzzing]: /topics/fuzzing
+[Miniscript]: /topics/miniscript
+[stack overflow]: https://github.com/bitcoinerlab/miniscript/issues/12
+[compiler crashes]: https://github.com/rust-bitcoin/rust-miniscript/issues/995
+[a patch for NBitcoin]: https://github.com/MetacoSA/NBitcoin/pull/1323
+[grammar-based fuzzing]: https://arxiv.org/abs/2008.01150
+[Lightning]: /topics/lightning
+[Bitcoin Core]: /projects/bitcoin-core
+[Cashu]: /projects/cashu
+[Yudis]: https://github.com/Yudis-bit
+[ecc-audit-engine]: https://github.com/Yudis-bit/ecc-audit-engine
+[elliptic curve]: /topics/secp256k1
+[libsecp256k1]: https://github.com/bitcoin-core/secp256k1#libsecp256k1
+[tests]: https://github.com/bitcoin-core/secp256k1/pull/1937
+[Taproot]: /topics/taproot
+[Silent Payments]: /topics/silent-payments
+[differential fuzzing]: /topics/fuzzing
+[regression testing]: https://en.wikipedia.org/wiki/Regression_testing
+[apply for funding]: /apply/red
+[donation to our Red Team Fund]: /funds/red
