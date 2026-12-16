@@ -1,0 +1,36 @@
+---
+title: 'libsecp256k1'
+dateAdded: '2026-12-16'
+summary: 'The C library Bitcoin Core uses to sign and verify transactions.'
+nym: 'libsecp256k1 contributors'
+website: 'https://github.com/bitcoin-core/secp256k1'
+coverImage: '/static/images/projects/libsecp256k1.svg'
+containCoverImage: true
+git: 'https://github.com/bitcoin-core/secp256k1'
+tags: ['Bitcoin', 'Library', 'Cryptography']
+fund: red
+announcementLink: '/blog/red-team-grants-first-set#l0rinc'
+---
+
+When you send bitcoin from a [Bitcoin Core](/projects/bitcoin-core) wallet,
+the wallet uses `libsecp256k1` to sign the transaction. Other Bitcoin Core
+nodes use the same library to check the signatures.
+
+The library takes its name from [secp256k1](/topics/secp256k1), the elliptic
+curve Bitcoin uses for both ECDSA and [Schnorr signatures](/topics/taproot).
+Pieter Wuille's [tutorial](https://wuille.net/posts/secp256k1-tutorial/)
+walks through the math and shows how the library implements it in C.
+
+## Why fund it?
+
+A signing function can produce valid signatures and still leak information
+about a private key through the time it takes to run. That's why the
+[developers](https://github.com/bitcoin-core/secp256k1) test whether the
+code takes different paths depending on the value of a secret key.
+
+## What's next?
+
+OpenSats [supports l0rinc's work](/blog/red-team-grants-first-set#l0rinc)
+reviewing code and [fuzzing](/topics/fuzzing) both `libsecp256k1` and Bitcoin
+Core. The grant pays for the servers and API calls he uses to run
+AI-assisted security scans.

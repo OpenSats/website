@@ -66,7 +66,13 @@ export const CLUSTERS: Cluster[] = [
     title: 'Developer Tooling & Testing',
     blurb:
       'Libraries, kits, and workflow tools engineers use to build and ship.',
-    slugs: ['bdk', 'rust-bitcoin', 'bitcoinfuzz', 'bitcoinresearchkit'],
+    slugs: [
+      'bdk',
+      'rust-bitcoin',
+      'libsecp256k1',
+      'bitcoinfuzz',
+      'bitcoinresearchkit',
+    ],
   },
   {
     id: 'wallets',
