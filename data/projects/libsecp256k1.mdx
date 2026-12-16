@@ -1,7 +1,7 @@
 ---
 title: 'libsecp256k1'
 dateAdded: '2026-12-16'
-summary: 'A C library for elliptic curve cryptography used across Bitcoin and nostr.'
+summary: 'A C library for elliptic curve cryptography used in Bitcoin, Lightning, and nostr software.'
 nym: 'libsecp256k1 contributors'
 website: 'https://github.com/bitcoin-core/secp256k1'
 coverImage: '/static/images/projects/libsecp256k1.svg'
@@ -12,15 +12,20 @@ fund: red
 announcementLink: '/blog/red-team-grants-first-set#l0rinc'
 ---
 
-`libsecp256k1` is a C library for elliptic curve cryptography.
-[Bitcoin Core](/projects/bitcoin-core) and [Electrum](https://electrum.org/)
-use it to sign and verify Bitcoin transactions. [Damus](/projects/damus)
-uses the same library to verify signatures on nostr events.
+`libsecp256k1` is a C library for working with the
+[secp256k1](/topics/secp256k1) elliptic curve. Bitcoin wallets and nodes
+such as [Electrum](https://electrum.org/) and [Bitcoin Core](/projects/bitcoin-core)
+use it to sign and verify transactions. On nostr, clients like
+[Damus](/projects/damus) use it to verify signatures on events.
 
-The library takes its name from [secp256k1](/topics/secp256k1), the elliptic
-curve Bitcoin uses for both ECDSA and [Schnorr signatures](/topics/taproot).
+Many applications use the library indirectly. Both the
+[Bitcoin Dev Kit](/projects/bdk) and the [Lightning Dev Kit](/projects/ldk)
+call into `libsecp256k1` through [rust-bitcoin](/projects/rust-bitcoin)
+and the [Rust bindings for the C library](https://docs.rs/secp256k1/).
+
 Pieter Wuille's [tutorial](https://wuille.net/posts/secp256k1-tutorial/)
-walks through the math and shows how the library implements it in C.
+walks through the math behind the curve and shows how the library
+implements it in C.
 
 ## Why fund it?
 
