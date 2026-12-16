@@ -1,7 +1,7 @@
 ---
 title: 'libsecp256k1'
 dateAdded: '2026-12-16'
-summary: 'The C library Bitcoin Core uses to sign and verify transactions.'
+summary: 'A C library for elliptic curve cryptography used across Bitcoin and nostr.'
 nym: 'libsecp256k1 contributors'
 website: 'https://github.com/bitcoin-core/secp256k1'
 coverImage: '/static/images/projects/libsecp256k1.svg'
@@ -12,9 +12,10 @@ fund: red
 announcementLink: '/blog/red-team-grants-first-set#l0rinc'
 ---
 
-When you send bitcoin from a [Bitcoin Core](/projects/bitcoin-core) wallet,
-the wallet uses `libsecp256k1` to sign the transaction. Other Bitcoin Core
-nodes use the same library to check the signatures.
+`libsecp256k1` is a C library for elliptic curve cryptography.
+[Bitcoin Core](/projects/bitcoin-core) and [Electrum](https://electrum.org/)
+use it to sign and verify Bitcoin transactions. [Damus](/projects/damus)
+uses the same library to verify signatures on nostr events.
 
 The library takes its name from [secp256k1](/topics/secp256k1), the elliptic
 curve Bitcoin uses for both ECDSA and [Schnorr signatures](/topics/taproot).
@@ -23,10 +24,13 @@ walks through the math and shows how the library implements it in C.
 
 ## Why fund it?
 
-A signing function can produce valid signatures and still leak information
-about a private key through the time it takes to run. That's why the
-[developers](https://github.com/bitcoin-core/secp256k1) test whether the
-code takes different paths depending on the value of a secret key.
+A healthy Bitcoin ecosystem depends on battle-tested libraries like
+`libsecp256k1`. Wallet developers can rely on years of work by cryptographers
+and reviewers instead of writing their own signing code from scratch.
+
+A bug in that shared code could put funds at risk across many wallets at
+once. Funding ongoing review and testing helps catch bugs before they
+reach users, and every project that adopts a fix benefits from that work.
 
 ## What's next?
 
