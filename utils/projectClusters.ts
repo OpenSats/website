@@ -16,7 +16,7 @@ export const CLUSTERS: Cluster[] = [
     id: 'infrastructure',
     title: 'Infrastructure',
     blurb: 'Operating systems, anonymity networks, and secure networking.',
-    slugs: ['tor', 'grapheneos', 'wireguard'],
+    slugs: ['tor', 'grapheneos', 'wireguard', 'tollgate'],
   },
   {
     id: 'core',
