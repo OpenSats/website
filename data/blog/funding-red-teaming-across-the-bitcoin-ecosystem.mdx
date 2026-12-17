@@ -5,21 +5,19 @@ tags: ['grants', 'bitcoin', 'security']
 authors: ['arvin']
 images: ['/static/images/blog/123-funding-red-teaming-across-the-bitcoin-ecosystem.jpg']
 draft: false
-summary: 'OpenSats announces four grants supporting red teaming across the Bitcoin ecosystem.'
+summary: 'OpenSats announces two grants supporting red teaming across the Bitcoin ecosystem.'
 ---
 
 Announcing OpenSats’ second wave of grants from the [Red Team Fund],
-supporting four initiatives researching and auditing the security of
+supporting two initiatives researching and auditing the security of
 open-source Bitcoin software.
 
-Research and auditing work by our grantees is intended for auditing hardware
-wallets, conducting AI-assisted code review across Bitcoin projects, and fuzz
+Research and auditing work by our grantees is intended for conducting
+AI-assisted code review across Bitcoin projects and fuzz
 testing of protocol implementations and cryptographic libraries.
 
-The four grants in this wave go to:
+The two grants in this wave go to:
 
-- [Hardware Wallet Security Research](#hardware-wallet-security-research) by Amperstrand
-- [AI-Assisted Security Audits of Bitcoin Software](#ai-assisted-security-audits-of-bitcoin-software) by Stutxo
 - [Grammar-Based Fuzzing of Bitcoin Protocols](#grammar-based-fuzzing-of-bitcoin-protocols) by Nuhiat
 - [Differential Fuzzing of `libsecp256k1`](#differential-fuzzing-of-libsecp256k1) by Yudis
 
@@ -36,43 +34,6 @@ consider making a [one-time or recurring donation].
 
 Let's take a look at the researchers receiving support and the work these
 grants will cover.
-
----
-
-### **Hardware Wallet Security Research**
-
-[Amperstrand] has a background in digital forensics and infosec. He is one of
-the main contributors to the [TollGate] project, where he has conducted tests
-on the payment infrastructure while addressing security-related issues in the
-software. After [the Coldcard incident], he was one of the early
-collaborators, together with other researchers, to investigate the
-vulnerability and assess the consequences.
-
-Thanks to the support from this grant, Amperstrand will resume his security
-research into hardware wallets. His work will be focusing on assessing any
-remaining risks still associated with the recent discoveries of
-vulnerabilities, including implications for multisig wallet users.
-
----
-
-### **AI-Assisted Security Audits of Bitcoin Software**
-
-[Stutxo] is a developer working on privacy solutions for Bitcoin. He has
-collaborated with other builders in the space to audit open-source Bitcoin
-software projects through LLM-assisted tools to uncover security
-vulnerabilities. Using his own resources, he took the initiative and scanned
-more than 20 open-source Bitcoin repositories, which included wallet
-implementations and libraries being used for key management and signing
-transactions.
-
-He has [received public acknowledgement] from [Blockstream] for his discovery
-and responsible disclosure of a vulnerability within [Elements], the platform
-powering the [Liquid Network] .
-
-This grant provides a reimbursement for Stutxo’s LLM token costs incurred
-through his prior codebase audits, which ultimately helped him uncover
-vulnerabilities that were later disclosed directly to the project
-maintainers.
 
 ---
 
@@ -135,14 +96,6 @@ consider making a [donation to our Red Team Fund].
 
 [Red Team Fund]: /funds/red
 [one-time or recurring donation]: /funds/red
-[Amperstrand]: https://github.com/Amperstrand
-[TollGate]: https://github.com/OpenTollGate
-[the Coldcard incident]: /blog/code-red-supporting-first-responders
-[Stutxo]: https://github.com/stutxo
-[received public acknowledgement]: https://blog.liquid.net/liquid-network-security-incident-assessment/
-[Blockstream]: https://blockstream.com/
-[Elements]: https://blockstream.com/elements
-[Liquid Network]: https://liquid.net/
 [Nuhiat]: https://github.com/Nuhiat-Arefin
 [fuzzing]: /topics/fuzzing
 [Miniscript]: /topics/miniscript
