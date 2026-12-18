@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Elliptic curve with two marked points</title>
+  <circle cx="64" cy="64" r="62" fill="#202A36"/>
+  <path d="M12 64H116M58 12V116" stroke="#7B8AA0" stroke-width="2"/>
+  <path d="M96 18C72 51 60 41 42 46S20 57 20 64S24 77 42 82S72 77 96 110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#F7931A" stroke="#202A36" stroke-width="2">
+    <circle cx="42" cy="46" r="7"/>
+    <circle cx="80" cy="91" r="7"/>
+  </g>
+</svg>
