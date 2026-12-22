@@ -1,0 +1,45 @@
+---
+title: 'libsecp256k1'
+dateAdded: '2026-12-16'
+summary: 'A C library for elliptic curve cryptography used in Bitcoin, Lightning, and nostr software.'
+nym: 'libsecp256k1 contributors'
+website: 'https://github.com/bitcoin-core/secp256k1'
+coverImage: '/static/images/projects/libsecp256k1.svg'
+containCoverImage: true
+git: 'https://github.com/bitcoin-core/secp256k1'
+tags: ['Bitcoin', 'Library', 'Cryptography']
+fund: red
+announcementLink: '/blog/red-team-grants-first-set#l0rinc'
+---
+
+[`libsecp256k1`](https://github.com/bitcoin-core/secp256k1) is a C library for working with the
+[secp256k1](/topics/secp256k1) elliptic curve. Bitcoin wallets and nodes
+such as [Electrum](https://electrum.org/) and [Bitcoin Core](/projects/bitcoin-core)
+use it to sign and verify transactions. On nostr, clients like
+[Damus](/projects/damus) use it to verify signatures on events.
+
+Many applications use the library indirectly. Both the
+[Bitcoin Dev Kit](/projects/bdk) and the [Lightning Dev Kit](/projects/ldk)
+call into `libsecp256k1` through [rust-bitcoin](/projects/rust-bitcoin)
+and the [Rust bindings for the C library](https://docs.rs/secp256k1/).
+
+Pieter Wuille's [tutorial](https://wuille.net/posts/secp256k1-tutorial/)
+walks through the math behind the curve and shows how the library
+implements it in C.
+
+## Why fund it?
+
+A healthy Bitcoin ecosystem depends on battle-tested libraries like
+`libsecp256k1`. Wallet developers can rely on years of work by cryptographers
+and reviewers instead of writing their own signing code from scratch.
+
+A bug in that shared code could put funds at risk across many wallets at
+once. Funding ongoing review and testing helps catch bugs before they
+reach users, and every project that adopts a fix benefits from that work.
+
+## What's next?
+
+OpenSats [supports l0rinc's work](/blog/red-team-grants-first-set#l0rinc)
+reviewing code and [fuzzing](/topics/fuzzing) both `libsecp256k1` and Bitcoin
+Core. The grant pays for the servers and API calls he uses to run
+AI-assisted security scans.
