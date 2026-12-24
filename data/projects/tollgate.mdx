@@ -1,0 +1,42 @@
+---
+title: 'TollGate'
+dateAdded: '2026-02-17'
+summary: 'Pay for Wi-Fi with bitcoin, by the minute or megabyte.'
+nym: 'TollGate contributors'
+website: 'https://tollgate.me/'
+coverImage: '/static/images/projects/tollgate.png'
+git: 'https://github.com/OpenTollGate/tollgate'
+tags: ['Bitcoin', 'Nostr', 'Ecash', 'Networking']
+fund: nostr
+announcementLink: '/blog/fifteenth-wave-of-nostr-grants#tollgate'
+---
+
+[TollGate](https://github.com/OpenTollGate) is a protocol that allows people to
+sell their own Wi-Fi network, in exchange for bitcoin. Users pay in
+[ecash](/topics/ecash) and get the minutes or megabytes they paid for.
+No account is needed.
+
+TollGate runs on [OpenWrt](https://openwrt.org/) routers. Each router has
+its own [nostr](/topics/nostr) public key and broadcasts its rates so
+nearby devices can [find a connection](https://github.com/OpenTollGate/tollgate-module-crowsnest-go).
+
+## Why fund it?
+
+A single internet connection can serve a whole neighborhood if people
+have a way to share the cost. One TollGate router can buy access from
+another and resell it to people farther down the street. Each neighbor
+can set a price for the bandwidth they share.
+
+Our [first TollGate grant](/blog/fifteenth-wave-of-nostr-grants#tollgate)
+supported work to make the software easier to install and help
+people find and pay for Wi-Fi from their phones.
+
+## What's next?
+
+OpenSats also [funds Arjen's work](/blog/21-grants-supporting-bitcoin-software-hardware-and-education#tollgate-and-fips)
+on TollGate and [FIPS](/blog/developer-spotlight-arjen-tollgate), a mesh
+network that routes traffic using nostr public keys. Arjen wants to test
+the new [Rust implementation](https://github.com/OpenTollGate/tollgate-rs)
+with people who run gateways between the mesh and the wider internet,
+using TollGate to charge for the bandwidth that passes through
+their gateways.
