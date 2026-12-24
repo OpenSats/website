@@ -1,0 +1,41 @@
+---
+title: 'btcd'
+dateAdded: '2026-06-29'
+summary: 'A Bitcoin full node written in Go, with libraries used by lnd.'
+nym: 'btcsuite developers'
+website: 'https://github.com/btcsuite/btcd'
+coverImage: '/static/images/projects/btcd.png'
+git: 'https://github.com/btcsuite/btcd'
+tags: ['Bitcoin', 'Node', 'Library']
+fund: general
+announcementLink: '/blog/calvin-kim-receives-lts-grant'
+---
+
+`btcd` is a [Bitcoin full node](/topics/bitcoin-node) written in Go.
+Like [Bitcoin Core](/projects/bitcoin-core), it connects to peers and
+independently checks blocks and transactions against Bitcoin's rules.
+
+Developers can also use individual parts of `btcd` in their own software.
+For example, [lnd](https://github.com/lightningnetwork/lnd) uses
+[btcd's transaction library](https://pkg.go.dev/github.com/btcsuite/btcd/wire/v2)
+to build the commitment transactions that let either party close a
+[Lightning](/topics/lightning) channel.
+
+## Why fund it?
+
+Bitcoin nodes need to agree on which blocks are valid. With independent
+implementations of the same rules, developers can feed the same block
+to `btcd` and Bitcoin Core. If one accepts it and the other rejects it,
+they have a concrete test case to investigate.
+
+OpenSats [supports Calvin Kim](/blog/calvin-kim-receives-lts-grant), who
+added [pruning](https://github.com/btcsuite/btcd/pull/1971) to `btcd`.
+Once the node has verified old blocks, it can discard them to free up
+disk space. That makes it possible to run a full node on a smaller drive.
+
+## What's next?
+
+Calvin's long-term grant covers work on speeding up
+[initial block download](/topics/initial-block-download), developing
+a tool to let wallets connect directly to `btcd`, and continuing the effort
+to allow users to run a node on limited hardware.
