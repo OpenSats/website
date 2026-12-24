@@ -5,15 +5,13 @@ import { fetchPostJSONAuthed } from '../../utils/api-helpers'
 import { PayReq } from '../../utils/types'
 import { allFunds } from 'contentlayer/generated'
 
-const ZAPRITE_USER_UUID = process.env.ZAPRITE_USER_UUID
-
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
   if (req.method === 'POST') {
     const { amount, btcpay, email, name }: PayReq = req.body
-    const REDIRECT = 'http://opensats.org/thankyou'
+    const REDIRECT = 'https://opensats.org/thankyou'
 
     try {
       // Validate the amount that was passed from the client.
@@ -28,6 +26,11 @@ export default async function handler(
       if (!fund) {
         throw new Error('Invalid fund.')
       }
+      const { OS_BTCPAY_URL, OS_BTCPAY_INVOICE_KEY } = process.env
+      if (!OS_BTCPAY_URL || !OS_BTCPAY_INVOICE_KEY) {
+        throw new Error('BTCPay checkout is not configured.')
+      }
+
       const reqData = {
         currency: CURRENCY,
         metadata: {
@@ -37,24 +40,20 @@ export default async function handler(
           buyerEmail: email || null,
           posData: {
             orderId: fund.btcpay,
-            zaprite_campaign: fund.zaprite,
             fund_name: fund.title,
             buyerName: name || 'anonymous',
             buyerEmail: email || null,
           },
-          zaprite_campaign: fund.zaprite,
-          recipient_uuid: ZAPRITE_USER_UUID,
         },
-        checkout: { redirectURL: REDIRECT },
+        checkout: { redirectURL: REDIRECT, paymentMethods: ['BTC-CHAIN'] },
       }
 
       if (amount) {
         Object.assign(reqData, { amount })
       }
       const data = await fetchPostJSONAuthed(
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-        `${process.env.BTCPAY_URL!}stores/${fund.store}/invoices`,
-        `token ${process.env.BTCPAY_INVOICE_KEY}`,
+        `${OS_BTCPAY_URL.replace(/\/$/, '')}/stores/${fund.store}/invoices`,
+        `token ${OS_BTCPAY_INVOICE_KEY}`,
         reqData
       )
       res.status(200).json(data)
