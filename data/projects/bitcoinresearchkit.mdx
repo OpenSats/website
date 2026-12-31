@@ -1,31 +1,32 @@
 ---
-title: 'Bitcoin Research Kit'
+title: 'Bitview'
 dateAdded: '2026-05-07'
-summary: 'A self-hostable Bitcoin analytics stack that indexes chain data, computes metrics, serves an API, and powers the public Bitview instance.'
+summary: 'A self-hostable Bitcoin analytics stack that indexes chain data, computes metrics, serves an API, and powers bitview.space.'
 nym: 'nym21'
 website: 'https://bitview.space/'
 coverImage: '/static/images/projects/bitcoinresearchkit.svg'
-git: 'https://github.com/bitcoinresearchkit/brk'
+git: 'https://github.com/bitvieworg/bitview'
 tags: ['Bitcoin', 'Research', 'Infrastructure']
 fund: general
 totalSatsSent: 162762462
 announcementLink: '/blog/twelfth-wave-of-bitcoin-grants#bitcoin-research-kit'
 ---
 
-Bitcoin Research Kit (BRK) is an open-source analytics stack for Bitcoin. It parses chain data from a [Bitcoin Core](/projects/bitcoin-core) node, indexes blocks and transactions, computes metrics, serves an API, and renders charts from the same local dataset. The upstream [README][readme] describes it as a self-hostable package that combines pieces users usually reach for through separate services such as [Glassnode](https://glassnode.com/), [mempool.space](https://mempool.space/), and [electrs](https://github.com/romanz/electrs). [Bitview][bitview] is the project's official free hosted instance.
+Bitview (formerly Bitcoin Research Kit, or BRK) is an open-source analytics stack for Bitcoin. It parses chain data from a [Bitcoin Core](/projects/bitcoin-core) node, indexes blocks and transactions, computes metrics, serves an API, and renders charts from the same local dataset. The upstream [README][readme] describes it as a self-hostable package that combines pieces users usually reach for through separate services such as [Glassnode](https://glassnode.com/), [mempool.space](https://mempool.space/), and [electrs](https://github.com/romanz/electrs). [bitview.space][bitview] is the project's official free hosted instance.
 
-The current stack covers more than charts. BRK exposes 8,000+ metrics across 15 time resolutions, tracks blockchain data for blocks, transactions, addresses, and UTXOs, and includes mempool data such as fee estimates, projected blocks, and unconfirmed transactions. It also ships client libraries for JavaScript, Python, and Rust. All of that runs with a Bitcoin Core node as the only required external dependency, which keeps the data pipeline local and verifiable.
+The current stack covers more than charts. Bitview exposes thousands of metrics, most of them at every single block since 2009, tracks blockchain data for blocks, transactions, addresses, and UTXOs, and includes mempool data such as fee estimates, projected blocks, and unconfirmed transactions. It also ships client libraries for JavaScript, Python, and Rust. All of that runs with a Bitcoin Core node as the only required external dependency, which keeps the data pipeline local and verifiable.
 
 ## Why fund it?
 
-Researchers, miners, and node operators need reliable chain data. When analytics, explorer data, and market indicators sit behind someone else's API, the verification story gets weaker. BRK lowers that dependency by letting anyone compute the same metrics from their own node and expose them through their own API or UI.
+Researchers, miners, and node operators need reliable chain data. When analytics, explorer data, and market indicators sit behind someone else's API, the verification story gets weaker. Bitview lowers that dependency by letting anyone compute the same metrics from their own node and expose them through their own API or UI.
 
-OpenSats highlighted BRK in the [twelfth wave of Bitcoin grants][announce]. That grant backed work on a fuller explorer, easier self-hosting, and better operator tooling. The project is MIT licensed, fully open-source, and the upstream README currently lists OpenSats as a supporter through June 2026.
+OpenSats highlighted the project in the [twelfth wave of Bitcoin grants][announce]. That grant backed work on a fuller explorer, easier self-hosting, and better operator tooling. The grant was [renewed in November 2026][renewal]. The project is MIT licensed and fully open-source.
 
 ## What's next?
 
-The public BRK stack already includes Bitview, a documented API, language clients, working explorer views, chain-derived price data, and dedicated health and status endpoints for monitoring. The next stretch is operator ergonomics: better Docker support, Start9 and Umbrel plugins, a future auto-generated terminal client, and a plugin system that keeps the HTTP-first workflow fast, cacheable, and light on dependencies. The focus is making the same data pipeline easier to run without bloating the stack.
+The public stack already includes a documented API, language clients, working explorer views, chain-derived price data, and dedicated health and status endpoints for monitoring. The next stretch is speed and reach: servers in America and then Asia, a smoother experience on Linux, and making the API as easy to use for AI assistants as it is for developers. The focus is making the same data pipeline easier to run without bloating the stack.
 
 [announce]: /blog/twelfth-wave-of-bitcoin-grants#bitcoin-research-kit
 [bitview]: https://bitview.space/
-[readme]: https://github.com/bitcoinresearchkit/brk/blob/main/docs/README.md
+[readme]: https://github.com/bitvieworg/bitview/blob/main/docs/README.md
+[renewal]: /blog/21-grants-supporting-bitcoin-software-hardware-and-education#bitcoin-research-kit
